@@ -39,6 +39,10 @@ on:
         description: Claude model (blank uses the default)
         required: false
         default: ""
+      options:
+        description: Per-site settings as JSON (optional)
+        required: false
+        default: "{}"
 
 # One edit at a time per site. A run started while another is going waits for it.
 concurrency:
@@ -49,16 +53,12 @@ jobs:
   edit:
     permissions:
       contents: write
-      id-token: write
     uses: Contractor-SOS/site-tools/.github/workflows/claude-edit.yml@main
     with:
       request_id: ${{ inputs.request_id }}
-      request: ${{ inputs.request }}
-      screenshots: ${{ inputs.screenshots }}
-      attachments: ${{ inputs.attachments }}
-      history: ${{ inputs.history }}
-      # callback_url is deliberately not passed on: GitHub prints these values in
-      # the public log. The shared workflow reads it from this run's own inputs.
+      # request, screenshots, attachments, history and callback_url are not passed
+      # on: GitHub prints these values in the log. The shared workflow reads them
+      # (and options) from this run's own inputs.
       max_turns: ${{ fromJSON(inputs.max_turns) }}
       model: ${{ inputs.model }}
     secrets:
