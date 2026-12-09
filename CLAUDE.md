@@ -17,6 +17,7 @@ The repository itself is public, and so are its commit history and workflow logs
 ## How to edit
 
 - Plain HTML, CSS and a little vanilla JavaScript. No frameworks, build tools, npm packages or new third-party scripts unless the request explicitly asks for one.
+- Screen-size buckets: `site.css` ends with labelled blocks for Phones (up to 767px), Tablets (768 to 1023px), Computers (1024px and wider), Laptops (1024 to 1439px) and Desktops (1440px and wider). When a request says "on phones" or "mobile", "on tablets", "on computers" or "desktop", "on laptops" or "on big screens", put the change only inside that bucket's block. Rules outside the blocks reach every screen, so never change them for an "only on X" request. If one screen needs different wording, line breaks or a different photo crop, use classes shown only in that bucket, `background-position` or `object-position` inside the block, or a `<picture>` with a `media` source for that width. After the change, check the other buckets still look exactly as before.
 - Mobile-first and fast. Check that every layout works at 360px wide. Keep images under 300 KB, and give every image `width`, `height` and meaningful `alt` text (empty `alt=""` only for decoration).
 - Every page has one H1, a unique `<title>` under 60 characters, a meta description under 160 characters, and a canonical link to its live URL.
 - The header and footer are repeated in every page. When you change one, change it the same way on every page.

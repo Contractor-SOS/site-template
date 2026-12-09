@@ -332,3 +332,34 @@ strong { color: var(--color-heading); }
    404
    ========================================================================== */
 .not-found { min-height: 50vh; display: grid; align-content: center; }
+
+/* ==========================================================================
+   SCREEN-SIZE BUCKETS. Every "only on X" change goes in its bucket below.
+   Rules above this note reach EVERY screen: change them only when a request
+   is for every screen. Buckets (CSOS standard for every client site):
+     Phones    up to 767px       Tablets   768px to 1023px
+     Laptops   1024px to 1439px  Desktops  1440px and wider
+   "Computers" = Laptops + Desktops (1024px and wider).
+   Put a rule in the narrowest bucket that covers the request, and check the
+   other buckets still look exactly as before.
+   ========================================================================== */
+
+/* ---------- Phones only (up to 767px) ---------- */
+@media (max-width: 767px) {
+}
+
+/* ---------- Tablets only (768px to 1023px) ---------- */
+@media (min-width: 768px) and (max-width: 1023px) {
+}
+
+/* ---------- Computers: laptops and desktops (1024px and wider) ---------- */
+@media (min-width: 1024px) {
+}
+
+/* ---------- Laptops only (1024px to 1439px) ---------- */
+@media (min-width: 1024px) and (max-width: 1439px) {
+}
+
+/* ---------- Desktops only (1440px and wider) ---------- */
+@media (min-width: 1440px) {
+}
