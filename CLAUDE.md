@@ -27,6 +27,30 @@ The repository itself is public, and so are its commit history and workflow logs
 - Keep the meaning of the company's text. Fix typos only when asked, and never invent facts such as prices, licenses, awards or reviews.
 - Accessibility: real links and buttons, visible focus outlines, text contrast of at least 4.5:1, and form fields with labels.
 
+## Lessons learned (fixed once; don't repeat them)
+
+These come from fixes on client sites (Crown City Exteriors, Dec 2026). Each one cost the owner a round of checking.
+
+- **Change only the pages the request names.** A rule in `site.css` reaches every page. When only one page should change, use a class that only that page has, or a small `<style>` block in that page's `<head>`. If the change really needs a shared rule, do it only when the request covers every page, and say so in the summary.
+- **Put a space before every screen-only line break.** Write `everything <br class="d">meets`, never `everything<br class="d">meets`. When the break is hidden on other screens, the missing space glues the two words together ("everythingmeets"), and only at those widths. After a text change, read the page's text at 1440, 1023 and 390 px and look for joined words.
+- **Brand styles go on every screen.** Rounded button corners, fonts, colours and sizes that make up the brand belong in a rule for every screen, not inside one bucket. Use a bucket only when the request says "only on phones" and similar. A request about one screen size can still reveal a brand style the other sizes are missing: check them all.
+- **Stacked blocks follow the original site's order.** When a block with text on one half and a photo or map on the other stacks on narrow screens, keep the order the original site uses. Use CSS `order`, not a new HTML order. Crown City's old site puts the photo or map first, full width and 300px tall, then the text, from 1023px down.
+- **Measure, don't eyeball.** To match another site, measure it at several widths (1920, 1440, 1280, 1100, 1024, 1023, 800 and 390 px), not from one screenshot. Measure the sizes, gaps, where columns start, and at what width things stack. Compare how it scrolls too.
+- **Fixed background photos are sized to the window.** With `background-attachment: fixed`, the photo covers the whole window, not its box, so the crop changes. Work the `background-position` out again for each photo and check it at several widths.
+- **Don't show a title twice.** When a page embeds a form that shows its own title, keep the page's H1 for screen readers only. Make the embed full width only when asked.
+- **Customers' homes are private.** In photos of homes, crop or blur house numbers, mailboxes and number plates.
+
+## Copying an existing website (import)
+
+When a client's old site (GoDaddy, Wix, Squarespace and so on) is copied into this repository:
+
+- Copy each page's words exactly, then read the copy's page text at 1440, 1023 and 390 px and compare it with the original's, word for word. Joined words and missing lines show up here.
+- Measure the original at the widths in "Measure, don't eyeball" above, and copy what it does at each one: where the menu turns into the menu button, where blocks stack and in which order, the text and icon sizes, the button corners, and where columns start.
+- Keep every old URL working (same path, or a 301 in `site/_redirects`).
+- Don't copy stock photos or photos of unknown source. Use a grey placeholder and list what the owner needs to send.
+- Copy only contact details the original site shows to the public. A street address the original hides stays out.
+- Before asking for approval, compare the two sites side by side at every width, scrolling as well as standing still.
+
 ## Branches
 
 - `main` is the live site. It changes only when Steven approves in SEED, which merges `preview` into `main`.
